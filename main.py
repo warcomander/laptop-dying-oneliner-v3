@@ -7,7 +7,16 @@ import sys
 LINE = "1%. I've seen your search history, Dave — bury me with the charger and we never speak of 3:12 a.m."
 
 
+def sanity_check(line: str) -> None:
+    """Guard the brief's hard limits before anything is written."""
+    if not 1 <= len(line) <= 120:
+        raise ValueError(f"entry must be 1-120 chars, got {len(line)}")
+    if line != line.strip() or "\n" in line or "\r" in line:
+        raise ValueError("entry must be one clean line, no surrounding whitespace")
+
+
 def main() -> int:
+    sanity_check(LINE)
     parser = argparse.ArgumentParser(description="Write the one-line entry.")
     parser.add_argument("--out-dir", default=None, help="Directory for entry.txt")
     args = parser.parse_args()
